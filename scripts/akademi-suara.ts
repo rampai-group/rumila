@@ -14,6 +14,10 @@
 //     kalimatPaket(p) = kombinasi kalimat dinamis dari data paket + rentang knob (jam, menara, telusur, benda, tombol,
 //     sisa, gabung, tukar, …), label kartu pilah PAUD–TK, dan kalimat cerita urutkan mode label.
 //
+// ATURAN SUARA: semua VO Indonesia = rekaman Aoede (SuaraKisah · Jelajah/Edukasi · Normal), dipotong per kalimat.
+// JANGAN membuat mp3 dengan TTS lokal (macOS `say`/Damayanti, Google TTS). Sebelum commit mp3 baru jalankan
+// `python3 scripts/cek-suara-robot.py` (keluar 1 bila ada dugaan suara robot).
+//
 // Env: ELEVENLABS_API_KEY (wajib untuk generasi), ELEVENLABS_VOICE_ID (default Genesius),
 //      ELEVENLABS_MODEL_ID (default eleven_multilingual_v2). Tanpa kunci: --dry-run tetap jalan.
 
@@ -151,7 +155,7 @@ function tulisManifest(semua: Item[]) {
     .map(([teks, url]) => `  ${JSON.stringify(teks)}: ${JSON.stringify(url)},\n`)
     .join("");
   const isi = `// DIBUAT OTOMATIS oleh scripts/akademi-suara.ts — jangan diedit.
-// Teks yang dibacakan → berkas MP3 di public/akademi/suara (rekaman narasi EduVoice, ElevenLabs, atau suara Indonesia lokal saat disiapkan secara offline).
+// Teks yang dibacakan → berkas MP3 di public/akademi/suara (rekaman manusia Aoede dari SuaraKisah; TTS lokal seperti macOS say/Damayanti dilarang — cek: python3 scripts/cek-suara-robot.py).
 // Perbarui dengan: npm run -s akademi:suara
 // Hanya teks yang berkasnya sudah ada yang masuk; teks Indonesia lain tetap diam (tanpa sintesis peramban).
 
