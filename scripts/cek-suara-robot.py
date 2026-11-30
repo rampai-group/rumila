@@ -9,8 +9,9 @@ Dua ciri:
 1. Variasi nada (simpangan baku f0 dalam semiton). Aoede median ±5,2 st (p10 ±3,9); Damayanti ±2,3 st.
    Berkas di bawah ambang = kandidat (beberapa rekaman Aoede yang datar juga lolos ke sini).
 2. Konfirmasi (macOS, bila `say` ada): kandidat dibandingkan dengan Damayanti untuk teks yang sama dari
-   manifes. Durasi sama persis (≤0,01 s) = robot pasti. Damayanti yang diperlambat tidak punya rasio tetap,
-   jadi kandidat lain dengan nada < 2,5 st = robot; 2,5–3,3 st = "ragu" (dengarkan manual).
+   manifes. Durasi sama persis (≤0,003 s) = robot pasti. Kandidat lain = "ragu" (dengarkan manual):
+   Damayanti yang diperlambat tidak punya rasio tetap, sedangkan kata pendek Aoede ("sapi", "kursi")
+   sering bernada datar.
 
 Pemakaian:
   python3 scripts/cek-suara-robot.py                 # berkas mp3 yang berubah vs origin/main
@@ -77,7 +78,7 @@ def teks_manifes():
 def mirip_damayanti(path, teks, tmp):
     aiff = os.path.join(tmp, os.path.basename(path) + ".aiff")
     subprocess.run(["say", "-v", "Damayanti", "-o", aiff, teks], check=True)
-    return abs(durasi(path) - durasi(aiff)) <= 0.01
+    return abs(durasi(path) - durasi(aiff)) <= 0.003
 
 
 def daftar_berkas(argv):
@@ -106,7 +107,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         for path, st in kandidat:
             t = teks.get(os.path.basename(path))
-            if st < 2.5 or (t and mirip_damayanti(path, t, tmp)):
+            if t and mirip_damayanti(path, t, tmp):
                 robot.append((path, st))
             else:
                 ragu.append((path, st))
